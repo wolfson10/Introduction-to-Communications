@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to Communications - Formula Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=STIX+Two+Math&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            text-align: center;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body.dark-mode header {
+            background: rgba(30, 30, 46, 0.95);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode h1 {
+            color: #8b9dff;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .subtitle {
+            color: #a0a0a0;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        body.dark-mode .theme-toggle {
+            background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+            color: #1a1a2e;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body.dark-mode nav {
+            background: rgba(30, 30, 46, 0.95);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.6);
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body.dark-mode .content-section {
+            background: rgba(30, 30, 46, 0.95);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.dark-mode h2 {
+            color: #8b9dff;
+            border-bottom-color: #8b9dff;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode h3 {
+            color: #9d7ec0;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.dark-mode .formula-box {
+            background: linear-gradient(135deg, #2a2a3e 0%, #3a3a52 100%);
+            border-left-color: #8b9dff;
+        }
+
+        .formula {
+            font-size: 1.4em;
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'STIX Two Math', 'Cambria Math', 'Times New Roman', serif;
+            color: #2c3e50;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: background 0.3s ease, color 0.3s ease;
+            line-height: 1.8;
+        }
+
+        body.dark-mode .formula {
+            background: #1e1e2e;
+            color: #e8eaf6;
+        }
+
+        .explanation {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 3px solid #764ba2;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.dark-mode .explanation {
+            background: #252538;
+            border-left-color: #9d7ec0;
+        }
+
+        .parameter {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .parameter {
+            background: #1e1e2e;
+        }
+
+        .parameter strong {
+            color: #667eea;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .parameter strong {
+            color: #8b9dff;
+        }
+
+        .example {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.dark-mode .example {
+            background: #3a3520;
+            border-left-color: #ffaa00;
+        }
+
+        .example h4 {
+            color: #856404;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .example h4 {
+            color: #ffcc66;
+        }
+
+        .visualization {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .visualization {
+            background: #1e1e2e;
+        }
+
+        canvas {
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            max-width: 100%;
+            transition: border-color 0.3s ease;
+        }
+
+        body.dark-mode canvas {
+            border-color: #8b9dff;
+        }
+
+        .key-points {
+            background: #d1ecf1;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #0c5460;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.dark-mode .key-points {
+            background: #1e3a40;
+            border-left-color: #17a2b8;
+        }
+
+        .key-points ul {
+            margin-left: 20px;
+        }
+
+        .key-points li {
+            margin: 8px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode table {
+            background: #1e1e2e;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            transition: border-color 0.3s ease;
+        }
+
+        body.dark-mode th,
+        body.dark-mode td {
+            border-bottom-color: #3a3a52;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        body.dark-mode tr:hover {
+            background: #2a2a3e;
+        }
+
+        .interactive-demo {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #667eea;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.dark-mode .interactive-demo {
+            background: #1e1e2e;
+            border-color: #8b9dff;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .output-value {
+            font-size: 1.2em;
+            color: #667eea;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            margin: 10px 0;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode .output-value {
+            color: #8b9dff;
+            background: #252538;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-text">Dark Mode</span>
+        </button>
+
+        <header>
+            <h1>📡 Introduction to Communications</h1>
+            <p class="subtitle">Comprehensive Formula Guide & Interactive Learning Resource</p>
+        </header>
+
+        <nav>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showSection('signals')">Signals & Systems</button>
+                <button class="nav-btn" onclick="showSection('modulation')">Amplitude Modulation</button>
+                <button class="nav-btn" onclick="showSection('fm')">Frequency Modulation</button>
+                <button class="nav-btn" onclick="showSection('noise')">Noise & SNR</button>
+                <button class="nav-btn" onclick="showSection('bandwidth')">Bandwidth & Power</button>
+                <button class="nav-btn" onclick="showSection('digital')">Digital Communications</button>
+                <button class="nav-btn" onclick="showSection('channel')">Channel Capacity</button>
+            </div>
+        </nav>
+
+        <!-- Signals & Systems Section -->
+        <div id="signals" class="content-section active">
+            <h2>Signals & Systems Fundamentals</h2>
+            
+            <h3>1. Signal Energy and Power</h3>
+            <div class="formula-box">
+                <p><strong>Signal Energy (Continuous-Time):</strong></p>
+                <div class="formula">E = ∫ |x(t)|² dt   (from -∞ to +∞)</div>
+                
+                <p style="margin-top: 20px;"><strong>Signal Energy (Discrete-Time):</strong></p>
+                <div class="formula">E = Σ |x[n]|²   (from n=-∞ to +∞)</div>
+                
+                <p style="margin-top: 20px;"><strong>Average Power (Continuous-Time):</strong></p>
+                <div class="formula">P = lim(T→∞) (1/T) ∫ |x(t)|² dt   (from -T/2 to T/2)</div>
+                
+                <p style="margin-top: 20px;"><strong>Average Power (Periodic Signal):</strong></p>
+                <div class="formula">P = (1/T₀) ∫ |x(t)|² dt   (over one period T₀)</div>
+            </div>
+
+            <div class="explanation">
+                <h4>Understanding Energy and Power Signals</h4>
+                <p><strong>Energy Signals:</strong> Have finite energy (E < ∞) and zero average power. Examples include pulses and transient signals.</p>
+                <p><strong>Power Signals:</strong> Have finite average power (P < ∞) but infinite energy. Examples include periodic signals and random processes.</p>
+            </div>
+
+            <h3>2. Fourier Transform</h3>
+            <div class="formula-box">
+                <p><strong>Fourier Transform (Analysis):</strong></p>
+                <div class="formula">X(f) = ∫ x(t)e^(-j2πft) dt   (from -∞ to +∞)</div>
+                
+                <p style="margin-top: 20px;"><strong>Inverse Fourier Transform (Synthesis):</strong></p>
+                <div class="formula">x(t) = ∫ X(f)e^(j2πft) df   (from -∞ to +∞)</div>
+                
+                <p style="margin-top: 20px;"><strong>Angular Frequency Form:</strong></p>
+                <div class="formula">X(ω) = ∫ x(t)e^(-jωt) dt   where ω = 2πf</div>
+            </div>
+
+            <div class="parameter">
+                <strong>Parameters:</strong><br>
+                <strong>x(t)</strong> = Time-domain signal<br>
+                <strong>X(f)</strong> = Frequency-domain representation<br>
+                <strong>f</strong> = Frequency in Hz<br>
+                <strong>ω</strong> = Angular frequency in rad/s<br>
+                <strong>j</strong> = √(-1), imaginary unit
+            </div>
+
+            <h3>3. Fourier Series (Periodic Signals)</h3>
+            <div class="formula-box">
+                <p><strong>Complex Exponential Form:</strong></p>
+                <div class="formula">x(t) = Σ Cₙe^(j2πnf₀t)   where n = -∞ to +∞</div>
+                
+                <p style="margin-top: 20px;"><strong>Fourier Coefficients:</strong></p>
+                <div class="formula">Cₙ = (1/T₀) ∫ x(t)e^(-j2πnf₀t) dt   (over one period)</div>
+                
+                <p style="margin-top: 20px;"><strong>Trigonometric Form:</strong></p>
+                <div class="formula">x(t) = a₀ + Σ [aₙcos(2πnf₀t) + bₙsin(2πnf₀t)]</div>
+            </div>
+
+            <div class="key-points">
+                <h4>Key Properties of Fourier Transform:</h4>
+                <ul>
+                    <li><strong>Linearity:</strong> F{ax(t) + by(t)} = aX(f) + bY(f)</li>
+                    <li><strong>Time Shifting:</strong> F{x(t-t₀)} = X(f)e^(-j2πft₀)</li>
+                    <li><strong>Frequency Shifting:</strong> F{x(t)e^(j2πf₀t)} = X(f-f₀)</li>
+                    <li><strong>Scaling:</strong> F{x(at)} = (1/|a|)X(f/a)</li>
+                    <li><strong>Convolution:</strong> F{x(t) * y(t)} = X(f)Y(f)</li>
+                    <li><strong>Multiplication:</strong> F{x(t)y(t)} = X(f) * Y(f)</li>
+                    <li><strong>Parseval's Theorem:</strong> ∫|x(t)|²dt = ∫|X(f)|²df</li>
+                </ul>
+            </div>
+
+            <h3>7. Important Fourier Transform Pairs</h3>
+            <table>
+                <tr>
+                    <th>Time Domain x(t)</th>
+                    <th>Frequency Domain X(f)</th>
+                </tr>
+                <tr>
+                    <td>δ(t) - Impulse</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td>1 - Constant</td>
+                    <td>δ(f)</td>
+                </tr>
+                <tr>
+                    <td>e^(j2πf₀t)</td>
+                    <td>δ(f - f₀)</td>
+                </tr>
+                <tr>
+                    <td>cos(2πf₀t)</td>
+                    <td>(1/2)[δ(f-f₀) + δ(f+f₀)]</td>
+                </tr>
+                <tr>
+                    <td>sin(2πf₀t)</td>
+                    <td>(j/2)[δ(f+f₀) - δ(f-f₀)]</td>
+                </tr>
+                <tr>
+                    <td>rect(t/T)</td>
+                    <td>T·sinc(fT)</td>
+                </tr>
+                <tr>
+                    <td>sinc(t)</td>
+                    <td>rect(f)</td>
+                </tr>
+                <tr>
+                    <td>e^(-at)u(t), a>0</td>
+                    <td>1/(a + j2πf)</td>
+                </tr>
+                <tr>
+                    <td>Gaussian: e^(-πt²)</td>
+                    <td>e^(-πf²)</td>
+                </tr>
+            </table>
+
+            <h3>8. Autocorrelation and Power Spectral Density</h3>
+            <div class="formula-box">
+                <p><strong>Autocorrelation Function:</strong></p>
+                <div class="formula">R(τ) = ∫ x(t)x*(t-τ) dt   (from -∞ to +∞)</div>
+                
+                <p style="margin-top: 20px;"><strong>Wiener-Khinchin Theorem:</strong></p>
+                <div class="formula">S(f) = F{R(τ)}</div>
+                
+                <p style="margin-top: 20px;"><strong>Average Power from PSD:</strong></p>
+                <div class="formula">P = ∫ S(f) df = R(0)   (from -∞ to +∞)</div>
+            </div>
+
+            <div class="parameter">
+                <strong>R(τ)</strong> = Autocorrelation function<br>
+                <strong>S(f)</strong> = Power spectral density<br>
+                <strong>τ</strong> = Time delay/shift<br>
+                <strong>*</strong> = Complex conjugate
+            </div>
+
+            <h3>9. Bandpass and Lowpass Equivalence</h3>
+            <div class="formula-box">
+                <p><strong>Bandpass Signal Representation:</strong></p>
+                <div class="formula">x(t) = xᵢ(t)cos(2πfᴄt) - xᵩ(t)sin(2πfᴄt)</div>
+                
+                <p style="margin-top: 20px;"><strong>Complex Envelope:</strong></p>
+                <div class="formula">x̃(t) = xᵢ(t) + jxᵩ(t)</div>
+                
+                <p style="margin-top: 20px;"><strong>Envelope and Phase:</strong></p>
+                <div class="formula">x(t) = A(t)cos[2πfᴄt + φ(t)]</div>
+                <div class="formula">A(t) = √[xᵢ²(t) + xᵩ²(t)]</div>
+                <div class="formula">φ(t) = arctan[xᵩ(t)/xᵢ(t)]</div>
+            </div>
+
+            <div class="parameter">
+                <strong>xᵢ(t)</strong> = In-phase component<br>
+                <strong>xᵩ(t)</strong> = Quadrature component<br>
+                <strong>A(t)</strong> = Envelope (amplitude)<br>
+                <strong>φ(t)</strong> = Phase
+            </div>
+
+            <div class="example">
+                <h4>Example: Signal Energy Calculation</h4>
+                <p>Given a rectangular pulse: x(t) = A for |t| ≤ T/2, and 0 otherwise</p>
+                <p><strong>Solution:</strong></p>
+                <p>E = ∫|x(t)|²dt = ∫ A² dt (from -T/2 to T/2)</p>
+                <p>E = A²T</p>
+                <p>If A = 2V and T = 1ms, then E = 4 × 0.001 = 0.004 J</p>
+            </div>
+
+            <h3>10. Hilbert Transform</h3>
+            <div class="formula-box">
+                <p><strong>Hilbert Transform:</strong></p>
+                <div class="formula">x̂(t) = (1/π) ∫ x(τ)/(t-τ) dτ   (from -∞ to +∞)</div>
+                
+                <p style="margin-top: 20px;"><strong>Frequency Domain:</strong></p>
+                <div class="formula">X̂(f) = -j·sgn(f)·X(f)</div>
+                
+                <p style="margin-top: 20px;"><strong>Analytic Signal:</strong></p>
+                <div class="formula">xₐ(t) = x(t) + jx̂(t)</div>
+            </div>
+
+            <div class="explanation">
+                <h4>Hilbert Transform Properties</h4>
+                <p>The Hilbert transform shifts all frequency components by -90°. It's essential for generating SSB signals and for obtaining envelope and phase information from bandpass signals.</p>
+            </div>
+        </div>
+
+        <!-- Amplitude Modulation Section -->
+        <div id="modulation" class="content-section">
+            <h2>Amplitude Modulation (AM)</h2>
+            
+            <h3>1. Standard AM (Double Sideband with Carrier - DSB-C)</h3>
+            <div class="formula-box">
+                <p><strong>Modulated Signal:</strong></p>
+                <div class="formula">s(t) = Aᴄ[1 + mₐm(t)]cos(2πfᴄt)</div>
+                
+                <p style="margin-top: 20px;"><strong>Expanded Form:</strong></p>
+                <div class="formula">s(t) = Aᴄcos(2πfᴄt) + Aᴄmₐm(t)cos(2πfᴄt)</div>
+                
+                <p style="margin-top: 20px;"><strong>Modulation Index:</strong></p>
+                <div class="formula">mₐ = Aₘ/Aᴄ   where 0 ≤ mₐ ≤ 1</div>
+            </div>
+
+            <div class="parameter">
+                <strong>Parameters:</strong><br>
+                <strong>Aᴄ</strong> = Carrier amplitude<br>
+                <strong>fᴄ</strong> = Carrier frequency<br>
+                <strong>m(t)</strong> = Message signal (normalized to |m(t)| ≤ 1)<br>
+                <strong>mₐ</strong> = Modulation index<br>
+                <strong>Aₘ</strong> = Message signal amplitude
+            </div>
+
+            <div class="explanation">
+                <h4>Modulation Index Significance</h4>
+                <p><strong>mₐ < 1:</strong> Undermodulation - signal can be demodulated using envelope detector</p>
+                <p><strong>mₐ = 1:</strong> 100% modulation - optimal power efficiency while maintaining envelope detection capability</p>
+                <p><strong>mₐ > 1:</strong> Overmodulation - causes distortion (envelope crosses zero)</p>
+            </div>
+
+            <h3>2. AM Power Relations</h3>
+            <div class="formula-box">
+                <p><strong>Total Power:</strong></p>
+                <div class="formula">Pₜ = Pᴄ + Pₛ = Pᴄ(1 + mₐ²/2)</div>
+                
+                <p style="margin-top: 20px;"><strong>Carrier Power:</strong></p>
+                <div class="formula">Pᴄ = Aᴄ²/2</div>
+                
+                <p style="margin-top: 20px;"><strong>Sideband Power (each sideband):</strong></p>
+                <div class="formula">Pₛᵦ = Pᴄmₐ²/4</div>
+                
+                <p style="margin-top: 20px;"><strong>Power Efficiency:</strong></p>
+                <div class="formula">η = Pₛ/Pₜ = mₐ²/(2 + mₐ²)</div>
+            </div>
+
+            <div class="interactive-demo">
+                <h4>Interactive: AM Power Efficiency Calculator</h4>
+                <label for="mod-index">Modulation Index (mₐ): <span id="ma-value">0.5</span></label>
+                <input type="range" id="mod-index" min="0" max="1" step="0.01" value="0.5" oninput="calculateAMPower()">
+                
+                <div id="am-results" class="output-value">
+                    Efficiency: 11.1%<br>
+                    At 100% modulation: η = 33.3%
+                </div>
+            </div>
+
+            <h3>3. Double Sideband Suppressed Carrier (DSB-SC)</h3>
+            <div class="formula-box">
+                <p><strong>Modulated Signal:</strong></p>
+                <div class="formula">s(t) = Aᴄm(t)cos(2πfᴄt)</div>
+                
+                <p style="margin-top: 20px;"><strong>Power:</strong></p>
+                <div class="formula">P = Aᴄ²⟨m²(t)⟩/2</div>
+                
+                <p style="margin-top: 20px;"><strong>For sinusoidal message m(t) = cos(2πfₘt):</strong></p>
+                <div class="formula">P = Aᴄ²/4</div>
+            </div>
+
+            <div class="explanation">
+                <h4>DSB-SC vs Standard AM</h4>
+                <p><strong>DSB-SC advantages:</strong> No carrier power wasted (100% efficiency), all power in sidebands containing information</p>
+                <p><strong>DSB-SC disadvantages:</strong> Requires coherent detection (complex receiver), cannot use simple envelope detector</p>
+            </div>
+
+            <h3>4. Single Sideband (SSB)</h3>
+            <div class="formula-box">
+                <p><strong>SSB Upper Sideband (USB):</strong></p>
+                <div class="formula">s(t) = (Aᴄ/2)m(t)cos(2πfᴄt) - (Aᴄ/2)m̂(t)sin(2πfᴄt)</div>
+                
+                <p style="margin-top: 20px;"><strong>SSB Lower Sideband (LSB):</strong></p>
+                <div class="formula">s(t) = (Aᴄ/2)m(t)cos(2πfᴄt) + (Aᴄ/2)m̂(t)sin(2πfᴄt)</div>
+                
+                <p style="margin-top: 20px;"><strong>Power (SSB):</strong></p>
+                <div class="formula">Pₛₛᵦ = Aᴄ²⟨m²(t)⟩/4</div>
+            </div>
+
+            <div class="parameter">
+                <strong>m̂(t)</strong> = Hilbert transform of m(t), creates 90° phase shift for all frequency components
+            </div>
+
+            <h3>5. Vestigial Sideband (VSB)</h3>
+            <div class="formula-box">
+                <p><strong>Transmitted Bandwidth:</strong></p>
+                <div class="formula">BW = fₘ + fᵥ</div>
+            </div>
+
+            <div class="parameter">
+                <strong>fₘ</strong> = Message bandwidth<br>
+                <strong>fᵥ</strong> = Vestige bandwidth (typically 0.5 to 2 MHz for TV)
+            </div>
+
+            <h3>6. Bandwidth Requirements</h3>
+            <table>
+                <tr>
+                    <th>Modulation Type</th>
+                    <th>Bandwidth</th>
+                    <th>Bandwidth Efficiency</th>
+                </tr>
+                <tr>
+                    <td>AM (DSB-C)</td>
+                    <td>2fₘ</td>
+                    <td>Low</td>
+                </tr>
+                <tr>
+                    <td>DSB-SC</td>
+                    <td>2fₘ</td>
+                    <td>Medium</td>
+                </tr>
+                <tr>
+                    <td>SSB</td>
+                    <td>fₘ</td>
+                    <td>High</td>
+                </tr>
+                <tr>
+                    <td>VSB</td>
+                    <td>fₘ + fᵥ</td>
+                    <td>Medium-High</td>
+                </tr>
+            </table>
+
+            <div class="example">
+                <h4>Example: AM Transmitter Power</h4>
+                <p>An AM transmitter has carrier power Pᴄ = 10 kW and modulation index mₐ = 0.8</p>
+                <p><strong>Solution:</strong></p>
+                <p>Sideband power: Pₛ = Pᴄ(mₐ²/2) = 10(0.64/2) = 3.2 kW</p>
+                <p>Total power: Pₜ = 10 + 3.2 = 13.2 kW</p>
+                <p>Efficiency: η = 3.2/13.2 = 24.2%</p>
+            </div>
+        </div>
+
+        <!-- Frequency Modulation Section -->
+        <div id="fm" class="content-section">
+            <h2>Frequency Modulation (FM) & Phase Modulation (PM)</h2>
+            
+            <h3>1. FM Signal Representation</h3>
+            <div class="formula-box">
+                <p><strong>General FM Signal:</strong></p>
+                <div class="formula">s(t) = Aᴄcos[2πfᴄt + 2πkf∫m(τ)dτ]</div>
+                
+                <p style="margin-top: 20px;"><strong>Instantaneous Frequency:</strong></p>
+                <div class="formula">fᵢ(t) = fᴄ + kfm(t)</div>
+                
+                <p style="margin-top: 20px;"><strong>Frequency Deviation:</strong></p>
+                <div class="formula">Δf = kf·max|m(t)|</div>
+                
+                <p style="margin-top: 20px;"><strong>For sinusoidal message m(t) = Aₘcos(2πfₘt):</strong></p>
+                <div class="formula">s(t) = Aᴄcos[2πfᴄt + βsin(2πfₘt)]</div>
+            </div>
+
+            <div class="parameter">
+                <strong>Parameters:</strong><br>
+                <strong>Aᴄ</strong> = Carrier amplitude<br>
+                <strong>fᴄ</strong> = Carrier frequency<br>
+                <strong>kf</strong> = Frequency sensitivity (Hz/V)<br>
+                <strong>m(t)</strong> = Message signal<br>
+                <strong>Δf</strong> = Maximum frequency deviation<br>
+                <strong>fₘ</strong> = Message frequency<br>
+                <strong>β</strong> = Modulation index
+            </div>
+
+            <h3>2. FM Modulation Index</h3>
+            <div class="formula-box">
+                <p><strong>Modulation Index (β):</strong></p>
+                <div class="formula">β = Δf/fₘ = kfAₘ/fₘ</div>
+                
+                <p style="margin-top: 20px;"><strong>Deviation Ratio (D):</strong></p>
+                <div class="formula">D = Δf/W</div>
+            </div>
+
+            <div class="parameter">
+                <strong>W</strong> = Message signal bandwidth<br>
+                <strong>Δf</strong> = Peak frequency deviation<br>
+                <strong>fₘ</strong> = Maximum message frequency component
+            </div>
+
+            <div class="explanation">
+                <h4>Narrowband vs Wideband FM</h4>
+                <p><strong>Narrowband FM (NBFM):</strong> β < 0.5, BW ≈ 2fₘ (similar to AM)</p>
+                <p><strong>Wideband FM (WBFM):</strong> β > 1, BW given by Carson's rule</p>
+                <p>Commercial FM radio typically uses β ≈ 5 (wideband)</p>
+            </div>
+
+            <h3>3. Carson's Bandwidth Rule</h3>
+            <div class="formula-box">
+                <p><strong>FM Transmission Bandwidth:</strong></p>
+                <div class="formula">BW = 2(Δf + fₘ) = 2fₘ(β + 1)</div>
+                
+                <p style="margin-top: 20px;"><strong>Alternative form:</strong></p>
+                <div class="formula">BW ≈ 2(D + 1)W</div>
+            </div>
+
+            <div class="explanation">
+                <h4>Understanding Carson's Rule</h4>
+                <p>Carson's rule provides approximately 98% of the FM signal power within the calculated bandwidth. It accounts for the significant sideband components in FM.</p>
+            </div>
+
+            <div class="interactive-demo">
+                <h4>Interactive: FM Bandwidth Calculator</h4>
+                <label for="freq-dev">Frequency Deviation Δf (kHz): <span id="delta-f-value">75</span></label>
+                <input type="range" id="freq-dev" min="10" max="200" step="5" value="75" oninput="calculateFMBandwidth()">
+                
+                <label for="msg-freq">Message Frequency fₘ (kHz): <span id="fm-value">15</span></label>
+                <input type="range" id="msg-freq" min="1" max="30" step="1" value="15" oninput="calculateFMBandwidth()">
+                
+                <div id="fm-results" class="output-value"></div>
+            </div>
+
+            <h3>4. FM Power</h3>
+            <div class="formula-box">
+                <p><strong>Total Power (constant):</strong></p>
+                <div class="formula">P = Aᴄ²/2</div>
+                
+                <p><strong>Power is independent of modulation index!</strong></p>
+            </div>
+
+            <div class="explanation">
+                <h4>FM Power Characteristics</h4>
+                <p>Unlike AM, FM signal power remains constant regardless of modulation. The modulation redistributes power among carrier and sidebands without changing total power. This is a key advantage of FM.</p>
+            </div>
+
+            <h3>5. Bessel Functions in FM</h3>
+            <div class="formula-box">
+                <p><strong>FM Spectrum Representation:</strong></p>
+                <div class="formula">s(t) = Aᴄ Σ Jₙ(β)cos[2π(fᴄ + nfₘ)t]</div>
+            </div>
+
+            <div class="parameter">
+                <strong>Jₙ(β)</strong> = Bessel function of the first kind, order n<br>
+                <strong>n</strong> = Sideband number (n = 0 is carrier, n = ±1, ±2, ... are sidebands)
+            </div>
+
+            <table>
+                <tr>
+                    <th>β</th>
+                    <th>J₀(β)</th>
+                    <th>J₁(β)</th>
+                    <th>J₂(β)</th>
+                    <th>J₃(β)</th>
+                </tr>
+                <tr>
+                    <td>0.5</td>
+                    <td>0.94</td>
+                    <td>0.24</td>
+                    <td>0.03</td>
+                    <td>0.00</td>
+                </tr>
+                <tr>
+                    <td>1.0</td>
+                    <td>0.77</td>
+                    <td>0.44</td>
+                    <td>0.11</td>
+                    <td>0.02</td>
+                </tr>
+                <tr>
+                    <td>2.0</td>
+                    <td>0.22</td>
+                    <td>0.58</td>
+                    <td>0.35</td>
+                    <td>0.13</td>
+                </tr>
+                <tr>
+                    <td>5.0</td>
+                    <td>-0.18</td>
+                    <td>-0.33</td>
+                    <td>0.05</td>
+                    <td>0.36</td>
+                </tr>
+            </table>
+
+            <h3>6. Phase Modulation (PM)</h3>
+            <div class="formula-box">
+                <p><strong>PM Signal:</strong></p>
+                <div class="formula">s(t) = Aᴄcos[2πfᴄt + kₚm(t)]</div>
+                
+                <p style="margin-top: 20px;"><strong>For sinusoidal message:</strong></p>
+                <div class="formula">s(t) = Aᴄcos[2πfᴄt + βₚcos(2πfₘt)]</div>
+                
+                <p style="margin-top: 20px;"><strong>Phase Deviation:</strong></p>
+                <div class="formula">Δφ = kₚ·max|m(t)|</div>
+            </div>
+
+            <div class="parameter">
+                <strong>kₚ</strong> = Phase sensitivity (rad/V)<br>
+                <strong>Δφ</strong> = Maximum phase deviation<br>
+                <strong>βₚ</strong> = Phase modulation index = kₚAₘ
+            </div>
+
+            <h3>8. Pre-emphasis and De-emphasis</h3>
+            <div class="formula-box">
+                <p><strong>SNR Improvement with Pre-emphasis:</strong></p>
+                <div class="formula">(SNR)ₒᵤₜ = 3β²(β + 1)(SNR)ᵢₙ · Iₚ</div>
+                
+                <p style="margin-top: 20px;"><strong>Pre-emphasis Improvement Factor:</strong></p>
+                <div class="formula">Iₚ ≈ 3   (typical value)</div>
+            </div>
+
+            <div class="explanation">
+                <h4>Pre-emphasis/De-emphasis Purpose</h4>
+                <p>Pre-emphasis boosts high-frequency components before transmission to combat noise that increases with frequency. De-emphasis at the receiver restores the original frequency response while suppressing high-frequency noise, providing approximately 13 dB SNR improvement in FM systems.</p>
+            </div>
+
+            <h3>9. Capture Effect in FM</h3>
+            <div class="explanation">
+                <h4>FM Capture Effect</h4>
+                <p>When two FM signals are present, the receiver locks onto the stronger signal and suppresses the weaker one (provided the power difference exceeds ~6 dB). This is an advantage of FM over AM in interference scenarios.</p>
+            </div>
+            <div class="formula-box">
+                <p><strong>FM can be generated from PM:</strong></p>
+                <div class="formula">PM of ∫m(t)dt → FM of m(t)</div>
+                
+                <p style="margin-top: 20px;"><strong>PM can be generated from FM:</strong></p>
+                <div class="formula">FM of dm(t)/dt → PM of m(t)</div>
+            </div>
+
+            <div class="example">
+                <h4>Example: FM Broadcast Station</h4>
+                <p>FM radio station: fᴄ = 100 MHz, Δf = 75 kHz, W = 15 kHz</p>
+                <p><strong>Solution:</strong></p>
+                <p>Modulation index: β = 75/15 = 5</p>
+                <p>Bandwidth (Carson's rule): BW = 2(75 + 15) = 180 kHz</p>
+                <p>This is wideband FM (β > 1)</p>
+                <p>Standard FM channel spacing is 200 kHz to accommodate this bandwidth</p>
+            </div>
+        </div>
+
+        <!-- Noise and SNR Section -->
+        <div id="noise" class="content-section">
+            <h2>Noise & Signal-to-Noise Ratio (SNR)</h2>
+            
+            <h3>1. Noise Power Spectral Density</h3>
+            <div class="formula-box">
+                <p><strong>White Noise PSD:</strong></p>
+                <div class="formula">Sₙ(f) = N₀/2   (watts/Hz)</div>
+                
+                <p style="margin-top: 20px;"><strong>Noise Power in Bandwidth B:</strong></p>
+                <div class="formula">Pₙ = N₀B</div>
+                
+                <p style="margin-top: 20px;"><strong>Thermal Noise Power:</strong></p>
+                <div class="formula">Pₙ = kTB</div>
+            </div>
+
+            <div class="parameter">
+                <strong>N₀</strong> = Noise power spectral density (W/Hz)<br>
+                <strong>k</strong> = Boltzmann's constant = 1.38 × 10⁻²³ J/K<br>
+                <strong>T</strong> = Absolute temperature (Kelvin)<br>
+                <strong>B</strong> = Bandwidth (Hz)
+            </div>
+
+            <div class="explanation">
+                <h4>Understanding Thermal Noise</h4>
+                <p>Thermal noise (Johnson-Nyquist noise) is generated by random thermal motion of electrons in conductors. It's present in all electronic systems and sets a fundamental limit on system performance.</p>
+                <p>At room temperature (T = 290K): N₀ = kT ≈ 4 × 10⁻²¹ W/Hz</p>
+            </div>
+
+            <h3>2. Signal-to-Noise Ratio (SNR)</h3>
+            <div class="formula-box">
+                <p><strong>SNR (Linear):</strong></p>
+                <div class="formula">SNR = Pₛ/Pₙ</div>
+                
+                <p style="margin-top: 20px;"><strong>SNR (dB):</strong></p>
+                <div class="formula">SNR(dB) = 10log₁₀(Pₛ/Pₙ)</div>
+                
+                <p style="margin-top: 20px;"><strong>Eb/N₀ (Energy per bit to noise ratio):</strong></p>
+                <div class="formula">Eb/N₀ = (S/N) × (B/R)</div>
+            </div>
+
+            <div class="parameter">
+                <strong>Pₛ</strong> = Signal power<br>
+                <strong>Pₙ</strong> = Noise power<br>
+                <strong>Eb</strong> = Energy per bit<br>
+                <strong>R</strong> = Bit rate (bps)<br>
+                <strong>B</strong> = Bandwidth (Hz)
+            </div>
+
+            <div class="interactive-demo">
+                <h4>Interactive: SNR Calculator</h4>
+                <label for="signal-power">Signal Power (dBm): <span id="sig-power-value">0</span></label>
+                <input type="range" id="signal-power" min="-30" max="30" step="1" value="0" oninput="calculateSNR()">
+                
+                <label for="noise-power">Noise Power (dBm): <span id="noise-power-value">-20</span></label>
+                <input type="range" id="noise-power" min="-50" max="10" step="1" value="-20" oninput="calculateSNR()">
+                
+                <div id="snr-results" class="output-value"></div>
+            </div>
+
+            <h3>3. Noise Figure and Noise Temperature</h3>
+            <div class="formula-box">
+                <p><strong>Noise Figure (F):</strong></p>
+                <div class="formula">F = (SNR)ᵢₙ/(SNR)ₒᵤₜ</div>
+                
+                <p style="margin-top: 20px;"><strong>Noise Figure (dB):</strong></p>
+                <div class="formula">NF(dB) = 10log₁₀(F)</div>
+                
+                <p style="margin-top: 20px;"><strong>Noise Temperature:</strong></p>
+                <div class="formula">Tₑ = T₀(F - 1)</div>
+                
+                <p style="margin-top: 20px;"><strong>Where T₀ = 290K (standard reference)</strong></p>
+            </div>
+
+            <div class="explanation">
+                <h4>Noise Figure Interpretation</h4>
+                <p><strong>F = 1 (0 dB):</strong> Ideal noiseless system</p>
+                <p><strong>F > 1:</strong> System adds noise, degrading SNR</p>
+                <p>Lower noise figure means better performance</p>
+            </div>
+
+            <h3>4. SNR for Different Modulation Schemes</h3>
+            <div class="formula-box">
+                <p><strong>AM DSB-C (Envelope Detection):</strong></p>
+                <div class="formula">(SNR)ₒᵤₜ = (mₐ²/2)/(1 + mₐ²/2) × (SNR)ᵢₙ</div>
+                
+                <p style="margin-top: 20px;"><strong>DSB-SC (Coherent Detection):</strong></p>
+                <div class="formula">(SNR)ₒᵤₜ = 2(SNR)ᵢₙ</div>
+                
+                <p style="margin-top: 20px;"><strong>SSB:</strong></p>
+                <div class="formula">(SNR)ₒᵤₜ = (SNR)ᵢₙ</div>
+                
+                <p style="margin-top: 20px;"><strong>FM (above threshold):</strong></p>
+                <div class="formula">(SNR)ₒᵤₜ = 3β²(β + 1)(SNR)ᵢₙ</div>
+            </div>
+
+            <div class="key-points">
+                <h4>Key SNR Observations:</h4>
+                <ul>
+                    <li>FM provides SNR improvement over AM (for β > 1)</li>
+                    <li>Wideband FM trades bandwidth for SNR improvement</li>
+                    <li>FM exhibits "threshold effect" - SNR degrades rapidly below certain input SNR</li>
+                    <li>Pre-emphasis and de-emphasis further improve FM SNR</li>
+                </ul>
+            </div>
+
+            <h3>5. FM Threshold Effect</h3>
+            <div class="formula-box">
+                <p><strong>Threshold SNR (input):</strong></p>
+                <div class="formula">(SNR)ᵢₙ,ₜₕᵣₑₛₕₒₗₐ ≈ 10 dB (typical)</div>
+                
+                <p><strong>Below threshold: severe performance degradation</strong></p>
+            </div>
+
+            <h3>6. Figure of Merit</h3>
+            <div class="formula-box">
+                <p><strong>Figure of Merit (γ):</strong></p>
+                <div class="formula">γ = (SNR)ₒᵤₜ/(SNR)ᵢₙ</div>
+            </div>
+
+            <table>
+                <tr>
+                    <th>Modulation</th>
+                    <th>Figure of Merit</th>
+                </tr>
+                <tr>
+                    <td>AM (DSB-C, mₐ=1)</td>
+                    <td>γ = 1/3</td>
+                </tr>
+                <tr>
+                    <td>DSB-SC</td>
+                    <td>γ = 2</td>
+                </tr>
+                <tr>
+                    <td>SSB</td>
+                    <td>γ = 1</td>
+                </tr>
+                <tr>
+                    <td>FM (WBFM)</td>
+                    <td>γ = 3β²(β + 1)</td>
+                </tr>
+            </table>
+
+            <div class="example">
+                <h4>Example: Noise Power Calculation</h4>
+                <p>Calculate thermal noise power in a 10 kHz bandwidth at room temperature (T = 290K)</p>
+                <p><strong>Solution:</strong></p>
+                <p>Pₙ = kTB = (1.38 × 10⁻²³)(290)(10⁴)</p>
+                <p>Pₙ = 4.0 × 10⁻¹⁷ W = 40 fW</p>
+                <p>In dBm: Pₙ = 10log₁₀(4.0 × 10⁻¹⁴) = -134 dBm</p>
+            </div>
+        </div>
+
+        <!-- Bandwidth and Power Section -->
+        <div id="bandwidth" class="content-section">
+            <h2>Bandwidth, Power & Transmission</h2>
+            
+            <h3>1. Link Budget Analysis</h3>
+            <div class="formula-box">
+                <p><strong>Received Power (Free Space):</strong></p>
+                <div class="formula">Pᵣ = PₜGₜGᵣ(λ/4πd)²</div>
+                
+                <p style="margin-top: 20px;"><strong>In dB form:</strong></p>
+                <div class="formula">Pᵣ(dBm) = Pₜ(dBm) + Gₜ(dB) + Gᵣ(dB) - Lₚ(dB)</div>
+                
+                <p style="margin-top: 20px;"><strong>Free Space Path Loss:</strong></p>
+                <div class="formula">Lₚ(dB) = 20log₁₀(4πd/λ) = 32.45 + 20log₁₀(f_MHz) + 20log₁₀(d_km)</div>
+            </div>
+
+            <div class="parameter">
+                <strong>Pₜ</strong> = Transmitted power<br>
+                <strong>Pᵣ</strong> = Received power<br>
+                <strong>Gₜ</strong> = Transmitter antenna gain<br>
+                <strong>Gᵣ</strong> = Receiver antenna gain<br>
+                <strong>λ</strong> = Wavelength<br>
+                <strong>d</strong> = Distance<br>
+                <strong>f</strong> = Frequency
+            </div>
+
+            <h3>2. Antenna Gain and Effective Area</h3>
+            <div class="formula-box">
+                <p><strong>Antenna Gain:</strong></p>
+                <div class="formula">G = 4πAₑ/λ²</div>
+                
+                <p style="margin-top: 20px;"><strong>Effective Aperture:</strong></p>
+                <div class="formula">Aₑ = ηA</div>
+                
+                <p style="margin-top: 20px;"><strong>Isotropic Radiator:</strong></p>
+                <div class="formula">G = 1 (0 dBi)</div>
+            </div>
+
+            <div class="parameter">
+                <strong>Aₑ</strong> = Effective aperture area<br>
+                <strong>A</strong> = Physical aperture area<br>
+                <strong>η</strong> = Aperture efficiency (typically 0.5-0.7)
+            </div>
+
+            <h3>3. Power in dB Scale</h3>
+            <div class="formula-box">
+                <p><strong>Power in dBm:</strong></p>
+                <div class="formula">P(dBm) = 10log₁₀(P_mW)</div>
+                
+                <p style="margin-top: 20px;"><strong>Power in dBW:</strong></p>
+                <div class="formula">P(dBW) = 10log₁₀(P_W)</div>
+                
+                <p style="margin-top: 20px;"><strong>Conversion:</strong></p>
+                <div class="formula">P(dBm) = P(dBW) + 30</div>
+            </div>
+
+            <table>
+                <tr>
+                    <th>Power (W)</th>
+                    <th>Power (dBm)</th>
+                    <th>Power (dBW)</th>
+                </tr>
+                <tr>
+                    <td>1 mW</td>
+                    <td>0 dBm</td>
+                    <td>-30 dBW</td>
+                </tr>
+                <tr>
+                    <td>1 W</td>
+                    <td>30 dBm</td>
+                    <td>0 dBW</td>
+                </tr>
+                <tr>
+                    <td>10 W</td>
+                    <td>40 dBm</td>
+                    <td>10 dBW</td>
+                </tr>
+                <tr>
+                    <td>100 W</td>
+                    <td>50 dBm</td>
+                    <td>20 dBW</td>
+                </tr>
+            </table>
+
+            <h3>4. Bandwidth Efficiency</h3>
+            <div class="formula-box">
+                <p><strong>Spectral Efficiency:</strong></p>
+                <div class="formula">η = R/B   (bits/s/Hz)</div>
+                
+                <p style="margin-top: 20px;"><strong>Power Efficiency:</strong></p>
+                <div class="formula">Eb/N₀ = (C/N)(B/R)</div>
+            </div>
+
+            <div class="parameter">
+                <strong>R</strong> = Data rate (bps)<br>
+                <strong>B</strong> = Bandwidth (Hz)<br>
+                <strong>C/N</strong> = Carrier-to-noise ratio<br>
+                <strong>Eb/N₀</strong> = Energy per bit to noise density
+            </div>
+
+            <h3>5. Friis Transmission Formula</h3>
+            <div class="formula-box">
+                <p><strong>Received Power:</strong></p>
+                <div class="formula">Pᵣ/Pₜ = GₜGᵣ(λ/4πd)²</div>
+                
+                <p style="margin-top: 20px;"><strong>With losses:</strong></p>
+                <div class="formula">Pᵣ = PₜGₜGᵣ(λ/4πd)² × L</div>
+            </div>
+
+            <div class="parameter">
+                <strong>L</strong> = System losses (L < 1, or in dB: negative value)
+            </div>
+
+            <div class="interactive-demo">
+                <h4>Interactive: Path Loss Calculator</h4>
+                <label for="frequency">Frequency (MHz): <span id="freq-value">900</span></label>
+                <input type="range" id="frequency" min="100" max="5000" step="100" value="900" oninput="calculatePathLoss()">
+                
+                <label for="distance">Distance (km): <span id="dist-value">10</span></label>
+                <input type="range" id="distance" min="1" max="100" step="1" value="10" oninput="calculatePathLoss()">
+                
+                <div id="pathloss-results" class="output-value"></div>
+            </div>
+
+            <div class="example">
+                <h4>Example: Link Budget</h4>
+                <p>Transmitter: Pₜ = 1W (30 dBm), Gₜ = 10 dB</p>
+                <p>Receiver: Gᵣ = 3 dB, f = 1 GHz, d = 10 km</p>
+                <p><strong>Solution:</strong></p>
+                <p>Path loss: Lₚ = 32.45 + 20log₁₀(1000) + 20log₁₀(10)</p>
+                <p>Lₚ = 32.45 + 60 + 20 = 112.45 dB</p>
+                <p>Pᵣ = 30 + 10 + 3 - 112.45 = -69.45 dBm</p>
+                <p>This is approximately 1.14 μW</p>
+            </div>
+        </div>
+
+        <!-- Digital Communications Section -->
+        <div id="digital" class="content-section">
+            <h2>Digital Communications</h2>
+            
+            <h3>1. Digital Modulation - ASK, FSK, PSK</h3>
+            <div class="formula-box">
+                <p><strong>Binary ASK (Amplitude Shift Keying):</strong></p>
+                <div class="formula">s(t) = A·b(t)·cos(2πfᴄt)</div>
+                
+                <p style="margin-top: 20px;"><strong>Binary FSK (Frequency Shift Keying):</strong></p>
+                <div class="formula">s(t) = A·cos[2π(fᴄ + Δf·b(t))t]</div>
+                
+                <p style="margin-top: 20px;"><strong>Binary PSK (Phase Shift Keying):</strong></p>
+                <div class="formula">s(t) = A·cos[2πfᴄt + φ(t)]</div>
+                <div class="formula">φ(t) = 0 for bit 1, φ(t) = π for bit 0</div>
+            </div>
+
+            <div class="parameter">
+                <strong>b(t)</strong> = Binary data signal (0 or 1)<br>
+                <strong>A</strong> = Carrier amplitude<br>
+                <strong>Δf</strong> = Frequency deviation<br>
+                <strong>φ(t)</strong> = Phase angle
+            </div>
+
+            <h3>2. M-ary Modulation</h3>
+            <div class="formula-box">
+                <p><strong>Bits per Symbol:</strong></p>
+                <div class="formula">n = log₂(M)</div>
+                
+                <p style="margin-top: 20px;"><strong>Symbol Rate:</strong></p>
+                <div class="formula">Rₛ = Rᵦ/n = Rᵦ/log₂(M)</div>
+                
+                <p style="margin-top: 20px;"><strong>Minimum Bandwidth (Nyquist):</strong></p>
+                <div class="formula">B_min = Rₛ/2 = Rᵦ/(2log₂M)</div>
+            </div>
+
+            <div class="parameter">
+                <strong>M</strong> = Number of symbols<br>
+                <strong>n</strong> = Bits per symbol<br>
+                <strong>Rᵦ</strong> = Bit rate (bps)<br>
+                <strong>Rₛ</strong> = Symbol rate (baud)
+            </div>
+
+            <table>
+                <tr>
+                    <th>Modulation</th>
+                    <th>M</th>
+                    <th>Bits/Symbol</th>
+                    <th>Bandwidth Efficiency</th>
+                </tr>
+                <tr>
+                    <td>BPSK</td>
+                    <td>2</td>
+                    <td>1</td>
+                    <td>1 bps/Hz</td>
+                </tr>
+                <tr>
+                    <td>QPSK</td>
+                    <td>4</td>
+                    <td>2</td>
+                    <td>2 bps/Hz</td>
+                </tr>
+                <tr>
+                    <td>8-PSK</td>
+                    <td>8</td>
+                    <td>3</td>
+                    <td>3 bps/Hz</td>
+                </tr>
+                <tr>
+                    <td>16-QAM</td>
+                    <td>16</td>
+                    <td>4</td>
+                    <td>4 bps/Hz</td>
+                </tr>
+                <tr>
+                    <td>64-QAM</td>
+                    <td>64</td>
+                    <td>6</td>
+                    <td>6 bps/Hz</td>
+                </tr>
+            </table>
+
+            <h3>3. Bit Error Rate (BER)</h3>
+            <div class="formula-box">
+                <p><strong>BER for BPSK (Coherent):</strong></p>
+                <div class="formula">Pₑ = Q(√(2Eb/N₀)) = (1/2)erfc(√(Eb/N₀))</div>
+                
+                <p style="margin-top: 20px;"><strong>BER for BFSK (Coherent):</strong></p>
+                <div class="formula">Pₑ = Q(√(Eb/N₀))</div>
+                
+                <p style="margin-top: 20px;"><strong>BER for BFSK (Non-coherent):</strong></p>
+                <div class="formula">Pₑ = (1/2)exp(-Eb/2N₀)</div>
+                
+                <p style="margin-top: 20px;"><strong>BER for QPSK:</strong></p>
+                <div class="formula">Pₑ ≈ Q(√(2Eb/N₀))</div>
+            </div>
+
+            <div class="parameter">
+                <strong>Q(x)</strong> = Q-function = (1/√2π)∫exp(-t²/2)dt from x to ∞<br>
+                <strong>erfc(x)</strong> = Complementary error function = 2Q(√2·x)<br>
+                <strong>Eb/N₀</strong> = Energy per bit to noise density ratio
+            </div>
+
+            <h3>4. QAM (Quadrature Amplitude Modulation)</h3>
+            <div class="formula-box">
+                <p><strong>M-QAM Signal:</strong></p>
+                <div class="formula">s(t) = Aᵢcos(2πfᴄt) - Aᵩsin(2πfᴄt)</div>
+                
+                <p style="margin-top: 20px;"><strong>Average Symbol Energy:</strong></p>
+                <div class="formula">Eₛ = (M - 1)Eb/3</div>
+                
+                <p style="margin-top: 20px;"><strong>Approximate BER (M-QAM):</strong></p>
+                <div class="formula">Pₑ ≈ 4(1 - 1/√M)Q(√(3Eb log₂M/(M-1)N₀))</div>
+            </div>
+
+            <h3>5. Nyquist Criterion for Zero ISI</h3>
+            <div class="formula-box">
+                <p><strong>Nyquist First Criterion:</strong></p>
+                <div class="formula">Σ P(f - n/T) = T   for all f</div>
+                
+                <p style="margin-top: 20px;"><strong>Raised Cosine Spectrum:</strong></p>
+                <div class="formula">P(f) = T for |f| ≤ (1-α)/(2T)</div>
+                <div class="formula">P(f) = (T/2)[1 + cos(πT(|f| - (1-α)/(2T))/α)] for (1-α)/(2T) < |f| ≤ (1+α)/(2T)</div>
+                
+                <p style="margin-top: 20px;"><strong>Bandwidth:</strong></p>
+                <div class="formula">B = (1 + α)/(2T) = Rₛ(1 + α)/2</div>
+            </div>
+
+            <div class="parameter">
+                <strong>α</strong> = Roll-off factor (0 ≤ α ≤ 1)<br>
+                <strong>T</strong> = Symbol period<br>
+                <strong>P(f)</strong> = Pulse spectrum<br>
+                <strong>ISI</strong> = Inter-Symbol Interference
+            </div>
+
+            <div class="explanation">
+                <h4>Roll-off Factor Significance</h4>
+                <p><strong>α = 0:</strong> Ideal Nyquist (brick-wall filter), minimum bandwidth = Rₛ/2, not realizable</p>
+                <p><strong>α = 1:</strong> 100% excess bandwidth, B = Rₛ, easier to implement</p>
+                <p>Typical values: α = 0.25 to 0.5</p>
+            </div>
+
+            <h3>6. Matched Filter</h3>
+            <div class="formula-box">
+                <p><strong>Matched Filter Impulse Response:</strong></p>
+                <div class="formula">h(t) = s(T - t)</div>
+                
+                <p style="margin-top: 20px;"><strong>Output SNR (Matched Filter):</strong></p>
+                <div class="formula">(SNR)ₒᵤₜ = 2E/N₀</div>
+            </div>
+
+            <div class="explanation">
+                <h4>Matched Filter Property</h4>
+                <p>The matched filter maximizes output SNR at the sampling instant. It is the optimal receiver filter for detecting signals in white Gaussian noise.</p>
+            </div>
+
+            <div class="example">
+                <h4>Example: QPSK System Design</h4>
+                <p>Design a QPSK system for Rᵦ = 10 Mbps with roll-off α = 0.5</p>
+                <p><strong>Solution:</strong></p>
+                <p>Symbol rate: Rₛ = 10M/2 = 5 Mbaud (2 bits/symbol)</p>
+                <p>Bandwidth: B = Rₛ(1 + α)/2 = 5M(1.5)/2 = 3.75 MHz</p>
+                <p>For BER = 10⁻⁶, required Eb/N₀ ≈ 10.5 dB</p>
+            </div>
+        </div>
+
+        <!-- Channel Capacity Section -->
+        <div id="channel" class="content-section">
+            <h2>Channel Capacity & Information Theory</h2>
+            
+            <h3>1. Shannon-Hartley Theorem</h3>
+            <div class="formula-box">
+                <p><strong>Channel Capacity (AWGN Channel):</strong></p>
+                <div class="formula">C = B log₂(1 + S/N)   bits/second</div>
+                
+                <p style="margin-top: 20px;"><strong>In natural logarithm:</strong></p>
+                <div class="formula">C = B ln(1 + S/N)/ln(2)</div>
+                
+                <p style="margin-top: 20px;"><strong>Shannon Limit (Minimum Eb/N₀):</strong></p>
+                <div class="formula">(Eb/N₀)min = ln(2) = -1.59 dB</div>
+            </div>
+
+            <div class="parameter">
+                <strong>C</strong> = Channel capacity (bps)<br>
+                <strong>B</strong> = Bandwidth (Hz)<br>
+                <strong>S/N</strong> = Signal-to-noise ratio (linear, not dB)<br>
+                <strong>Eb</strong> = Energy per bit<br>
+                <strong>N₀</strong> = Noise power spectral density
+            </div>
+
+            <div class="explanation">
+                <h4>Understanding Channel Capacity</h4>
+                <p>Shannon's theorem defines the maximum rate at which information can be transmitted over a noisy channel with arbitrarily small error probability. It represents a fundamental limit that cannot be exceeded.</p>
+                <p>If R < C: Error-free communication is theoretically possible</p>
+                <p>If R > C: Errors are unavoidable</p>
+            </div>
+
+            <h3>2. Bandwidth-Limited vs Power-Limited Systems</h3>
+            <div class="formula-box">
+                <p><strong>Bandwidth-Limited (high SNR):</strong></p>
+                <div class="formula">C ≈ B log₂(S/N)</div>
+                
+                <p style="margin-top: 20px;"><strong>Power-Limited (low SNR, S/N << 1):</strong></p>
+                <div class="formula">C ≈ B(S/N)/ln(2) = 1.44 B(S/N)</div>
+            </div>
+
+            <div class="key-points">
+                <h4>System Design Trade-offs:</h4>
+                <ul>
+                    <li><strong>Bandwidth-Limited:</strong> Increase M-ary level, use higher-order modulation (QAM)</li>
+                    <li><strong>Power-Limited:</strong> Spread spectrum, error correction coding, lower data rate</li>
+                    <li><strong>Deep space:</strong> Typically power-limited</li>
+                    <li><strong>Terrestrial microwave:</strong> Typically bandwidth-limited</li>
+                </ul>
+            </div>
+
+            <h3>3. Spectral Efficiency</h3>
+            <div class="formula-box">
+                <p><strong>Spectral Efficiency:</strong></p>
+                <div class="formula">η = R/B = C/B = log₂(1 + S/N)   bits/s/Hz</div>
+                
+                <p style="margin-top: 20px;"><strong>Required SNR for given efficiency:</strong></p>
+                <div class="formula">S/N = 2^η - 1</div>
+            </div>
+
+            <div class="interactive-demo">
+                <h4>Interactive: Shannon Capacity Calculator</h4>
+                <label for="bw">Bandwidth (MHz): <span id="bw-value">10</span></label>
+                <input type="range" id="bw" min="1" max="50" step="1" value="10" oninput="calculateShannon()">
+                
+                <label for="snr">SNR (dB): <span id="snr-value">20</span></label>
+                <input type="range" id="snr" min="0" max="40" step="1" value="20" oninput="calculateShannon()">
+                
+                <div id="shannon-results" class="output-value"></div>
+            </div>
+
+            <h3>4. Entropy and Information</h3>
+            <div class="formula-box">
+                <p><strong>Entropy (Binary Source):</strong></p>
+                <div class="formula">H = -Σ p(xᵢ) log₂ p(xᵢ)   bits/symbol</div>
+                
+                <p style="margin-top: 20px;"><strong>Binary Entropy Function:</strong></p>
+                <div class="formula">H(p) = -p log₂(p) - (1-p) log₂(1-p)</div>
+                
+                <p style="margin-top: 20px;"><strong>Maximum entropy (equiprobable symbols):</strong></p>
+                <div class="formula">Hmax = log₂(M)   bits/symbol</div>
+            </div>
+
+            <div class="parameter">
+                <strong>H</strong> = Entropy (average information per symbol)<br>
+                <strong>p(xᵢ)</strong> = Probability of symbol xᵢ<br>
+                <strong>M</strong> = Number of possible symbols
+            </div>
+
+            <h3>5. Mutual Information</h3>
+            <div class="formula-box">
+                <p><strong>Mutual Information:</strong></p>
+                <div class="formula">I(X;Y) = H(X) - H(X|Y) = H(Y) - H(Y|X)</div>
+                
+                <p style="margin-top: 20px;"><strong>Channel Capacity (general):</strong></p>
+                <div class="formula">C = max I(X;Y)</div>
+            </div>
+
+            <div class="explanation">
+                <h4>Information Theory Concepts</h4>
+                <p><strong>Entropy H(X):</strong> Measure of uncertainty/information in source X</p>
+                <p><strong>Conditional Entropy H(X|Y):</strong> Uncertainty about X given Y</p>
+                <p><strong>Mutual Information I(X;Y):</strong> Information shared between X and Y</p>
+            </div>
+
+            <h3>7. Probability of Error vs Eb/N₀</h3>
+            <table>
+                <tr>
+                    <th>Modulation</th>
+                    <th>Eb/N₀ for BER=10⁻⁵ (dB)</th>
+                    <th>Eb/N₀ for BER=10⁻⁶ (dB)</th>
+                </tr>
+                <tr>
+                    <td>BPSK (coherent)</td>
+                    <td>9.6</td>
+                    <td>10.5</td>
+                </tr>
+                <tr>
+                    <td>QPSK (coherent)</td>
+                    <td>9.6</td>
+                    <td>10.5</td>
+                </tr>
+                <tr>
+                    <td>BFSK (coherent)</td>
+                    <td>12.6</td>
+                    <td>13.5</td>
+                </tr>
+                <tr>
+                    <td>BFSK (non-coherent)</td>
+                    <td>13.2</td>
+                    <td>14.2</td>
+                </tr>
+                <tr>
+                    <td>16-QAM</td>
+                    <td>14.5</td>
+                    <td>15.5</td>
+                </tr>
+            </table>
+
+            <h3>8. Symbol Error Rate (SER) vs BER</h3>
+            <div class="formula-box">
+                <p><strong>Relationship for M-ary:</strong></p>
+                <div class="formula">Pₛ ≈ log₂(M) · Pᵦ   (approximate for Gray coding)</div>
+                
+                <p style="margin-top: 20px;"><strong>For QPSK:</strong></p>
+                <div class="formula">Pₛ ≈ 2Pᵦ</div>
+            </div>
+
+            <div class="parameter">
+                <strong>Pₛ</strong> = Symbol error rate (SER)<br>
+                <strong>Pᵦ</strong> = Bit error rate (BER)<br>
+                <strong>M</strong> = Number of symbols
+            </div>
+
+            <h3>9. Eye Diagram Metrics</h3>
+            <div class="formula-box">
+                <p><strong>Eye Opening:</strong></p>
+                <div class="formula">Eye Height = Signal levels separation at sampling instant</div>
+                
+                <p><strong>Timing Jitter:</strong></p>
+                <div class="formula">Jitter = Variation in zero-crossing times</div>
+                
+                <p><strong>ISI Indicator:</strong></p>
+                <div class="formula">ISI reduces eye opening and increases jitter</div>
+            </div>
+
+            <div class="explanation">
+                <h4>Eye Diagram Interpretation</h4>
+                <p><strong>Wide eye opening:</strong> Good SNR, low ISI</p>
+                <p><strong>Narrow eye:</strong> Poor signal quality, high ISI or noise</p>
+                <p><strong>Eye closure:</strong> System cannot reliably detect symbols</p>
+            </div>
+
+            <h3>10. Equalization</h3>
+            <div class="formula-box">
+                <p><strong>Zero-Forcing Equalizer:</strong></p>
+                <div class="formula">Hₑᵩ(f) = 1/H(f)</div>
+                
+                <p style="margin-top: 20px;"><strong>MMSE Equalizer:</strong></p>
+                <div class="formula">Hₑᵩ(f) = H*(f) / [|H(f)|² + N₀/Sₓ(f)]</div>
+            </div>
+
+            <div class="parameter">
+                <strong>H(f)</strong> = Channel frequency response<br>
+                <strong>Hₑᵩ(f)</strong> = Equalizer transfer function<br>
+                <strong>N₀</strong> = Noise PSD<br>
+                <strong>Sₓ(f)</strong> = Signal PSD
+            </div>
+            <div class="formula-box">
+                <p><strong>Code Rate:</strong></p>
+                <div class="formula">r = k/n</div>
+                
+                <p style="margin-top: 20px;"><strong>Coding Gain:</strong></p>
+                <div class="formula">Gᴄ = (Eb/N₀)uncoded / (Eb/N₀)coded</div>
+                
+                <p style="margin-top: 20px;"><strong>Hamming Distance:</strong></p>
+                <div class="formula">dmin ≥ 2t + 1   (for t error correction)</div>
+            </div>
+
+            <div class="parameter">
+                <strong>k</strong> = Number of information bits<br>
+                <strong>n</strong> = Total codeword length (n bits)<br>
+                <strong>t</strong> = Number of errors that can be corrected<br>
+                <strong>dmin</strong> = Minimum Hamming distance
+            </div>
+
+            <h3>7. Common Error Correction Codes</h3>
+            <table>
+                <tr>
+                    <th>Code Type</th>
+                    <th>Parameters</th>
+                    <th>Applications</th>
+                </tr>
+                <tr>
+                    <td>Hamming (7,4)</td>
+                    <td>n=7, k=4, t=1</td>
+                    <td>Memory systems</td>
+                </tr>
+                <tr>
+                    <td>Reed-Solomon</td>
+                    <td>Variable</td>
+                    <td>CDs, DVDs, QR codes</td>
+                </tr>
+                <tr>
+                    <td>Convolutional</td>
+                    <td>Rate 1/2, 1/3</td>
+                    <td>Satellite, mobile</td>
+                </tr>
+                <tr>
+                    <td>Turbo Codes</td>
+                    <td>Rate ≈ 1/3</td>
+                    <td>4G LTE</td>
+                </tr>
+                <tr>
+                    <td>LDPC</td>
+                    <td>Variable</td>
+                    <td>5G, WiFi, DVB-S2</td>
+                </tr>
+            </table>
+
+            <h3>8. Hartley's Law (Noiseless Channel)</h3>
+            <div class="formula-box">
+                <p><strong>Maximum Data Rate:</strong></p>
+                <div class="formula">C = 2B log₂(M)</div>
+            </div>
+
+            <div class="parameter">
+                <strong>C</strong> = Channel capacity (bps)<br>
+                <strong>B</strong> = Bandwidth (Hz)<br>
+                <strong>M</strong> = Number of discrete signal levels
+            </div>
+
+            <div class="explanation">
+                <h4>Hartley vs Shannon</h4>
+                <p><strong>Hartley's Law:</strong> Noiseless channel, capacity increases linearly with log₂(M)</p>
+                <p><strong>Shannon's Law:</strong> Noisy channel, accounts for SNR, fundamental limit</p>
+            </div>
+
+            <h3>9. Bandwidth Efficiency vs Power Efficiency Trade-off</h3>
+            <div class="formula-box">
+                <p><strong>Relationship:</strong></p>
+                <div class="formula">Eb/N₀ ≥ (2^(C/B) - 1) × (B/C)</div>
+                
+                <p style="margin-top: 20px;"><strong>Shannon Limit (as B→∞):</strong></p>
+                <div class="formula">Eb/N₀ → ln(2) = -1.59 dB</div>
+            </div>
+
+            <div class="example">
+                <h4>Example: Channel Capacity Calculation</h4>
+                <p>Given: B = 4 kHz, SNR = 30 dB</p>
+                <p><strong>Solution:</strong></p>
+                <p>Convert SNR: S/N = 10^(30/10) = 1000</p>
+                <p>C = 4000 × log₂(1 + 1000)</p>
+                <p>C = 4000 × log₂(1001) ≈ 4000 × 9.97 = 39,880 bps</p>
+                <p>Spectral efficiency: η = 39,880/4000 ≈ 9.97 bits/s/Hz</p>
+            </div>
+
+            <div class="key-points">
+                <h4>Practical Implications:</h4>
+                <ul>
+                    <li>Real systems operate below Shannon limit due to practical constraints</li>
+                    <li>Modern coding (Turbo, LDPC) approaches within 1 dB of Shannon limit</li>
+                    <li>Trade-off exists between bandwidth efficiency and power efficiency</li>
+                    <li>Increasing M in M-ary systems improves bandwidth efficiency but requires higher SNR</li>
+                </ul>
+            </div>
+
+            <h3>7. Comparison Table: Practical Systems vs Shannon Limit</h3>
+            <table>
+                <tr>
+                    <th>System</th>
+                    <th>Spectral Efficiency (bps/Hz)</th>
+                    <th>Gap to Shannon Limit</th>
+                </tr>
+                <tr>
+                    <td>Uncoded BPSK</td>
+                    <td>1</td>
+                    <td>~10 dB</td>
+                </tr>
+                <tr>
+                    <td>Coded QPSK (r=1/2)</td>
+                    <td>1</td>
+                    <td>~2-3 dB</td>
+                </tr>
+                <tr>
+                    <td>Turbo Coded</td>
+                    <td>Variable</td>
+                    <td>~0.5-1 dB</td>
+                </tr>
+                <tr>
+                    <td>LDPC Coded</td>
+                    <td>Variable</td>
+                    <td>~0.3-0.8 dB</td>
+                </tr>
+            </table>
+
+            <h3>8. Sampling Theorem</h3>
+            <div class="formula-box">
+                <p><strong>Nyquist Sampling Theorem:</strong></p>
+                <div class="formula">fₛ ≥ 2W</div>
+                
+                <p style="margin-top: 20px;"><strong>Nyquist Rate:</strong></p>
+                <div class="formula">fₙ = 2W</div>
+                
+                <p style="margin-top: 20px;"><strong>Reconstruction (Ideal):</strong></p>
+                <div class="formula">x(t) = Σ x(nTₛ)·sinc[(t - nTₛ)/Tₛ]</div>
+            </div>
+
+            <div class="parameter">
+                <strong>fₛ</strong> = Sampling frequency<br>
+                <strong>W</strong> = Bandwidth of signal<br>
+                <strong>Tₛ</strong> = Sampling period = 1/fₛ<br>
+                <strong>n</strong> = Sample index
+            </div>
+
+            <div class="explanation">
+                <h4>Sampling Theorem Significance</h4>
+                <p>A bandlimited signal with bandwidth W can be perfectly reconstructed from samples taken at rate fₛ ≥ 2W. This is fundamental to digital signal processing and communications.</p>
+            </div>
+
+            <h3>9. Quantization and PCM</h3>
+            <div class="formula-box">
+                <p><strong>Quantization Step Size:</strong></p>
+                <div class="formula">Δ = (Vₘₐₓ - Vₘᵢₙ)/L = Vₚₚ/2ⁿ</div>
+                
+                <p style="margin-top: 20px;"><strong>Quantization SNR:</strong></p>
+                <div class="formula">SNRᵩ = 1.76 + 6.02n   (dB)</div>
+                
+                <p style="margin-top: 20px;"><strong>PCM Bit Rate:</strong></p>
+                <div class="formula">Rᵦ = n·fₛ = n·2W</div>
+            </div>
+
+            <div class="parameter">
+                <strong>L</strong> = Number of quantization levels = 2ⁿ<br>
+                <strong>n</strong> = Number of bits per sample<br>
+                <strong>Vₚₚ</strong> = Peak-to-peak voltage<br>
+                <strong>Δ</strong> = Quantization step size
+            </div>
+
+            <h3>10. Companding (µ-law and A-law)</h3>
+            <div class="formula-box">
+                <p><strong>µ-law Companding (North America):</strong></p>
+                <div class="formula">y = sgn(x)·(ln(1 + µ|x|))/(ln(1 + µ))</div>
+                
+                <p style="margin-top: 20px;"><strong>A-law Companding (Europe):</strong></p>
+                <div class="formula">y = sgn(x)·(A|x|)/(1 + ln A)   for |x| ≤ 1/A</div>
+                <div class="formula">y = sgn(x)·(1 + ln(A|x|))/(1 + ln A)   for 1/A ≤ |x| ≤ 1</div>
+            </div>
+
+            <div class="parameter">
+                <strong>µ</strong> = 255 (typical for µ-law)<br>
+                <strong>A</strong> = 87.6 (typical for A-law)<br>
+                <strong>x</strong> = Normalized input (-1 to +1)<br>
+                <strong>y</strong> = Compressed output
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2025 Introduction to Communications - Educational Resource | Electrical & Electronics Engineering</p>
+        <p>Interactive formulas and demonstrations for comprehensive learning</p>
+    </footer>
+
+    <script>
+        // Dark mode toggle
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light Mode';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark Mode';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Load saved theme preference
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light Mode';
+            }
+            
+            // Initialize all calculators
+            calculateAMPower();
+            calculateFMBandwidth();
+            calculateSNR();
+            calculatePathLoss();
+            calculateShannon();
+        });
+
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function calculateAMPower() {
+            const ma = parseFloat(document.getElementById('mod-index').value);
+            document.getElementById('ma-value').textContent = ma.toFixed(2);
+            
+            const efficiency = (ma * ma) / (2 + ma * ma) * 100;
+            const maxEfficiency = 33.33;
+            
+            let result = `Modulation Index: ${ma.toFixed(2)}<br>`;
+            result += `Power Efficiency: ${efficiency.toFixed(2)}%<br>`;
+            result += `Sideband Power Ratio: ${(ma * ma / 2).toFixed(3)}<br>`;
+            result += `At 100% modulation (mₐ = 1): η = 33.33%`;
+            
+            document.getElementById('am-results').innerHTML = result;
+        }
+
+        function calculateFMBandwidth() {
+            const deltaF = parseFloat(document.getElementById('freq-dev').value);
+            const fm = parseFloat(document.getElementById('msg-freq').value);
+            
+            document.getElementById('delta-f-value').textContent = deltaF;
+            document.getElementById('fm-value').textContent = fm;
+            
+            const beta = deltaF / fm;
+            const bandwidth = 2 * (deltaF + fm);
+            
+            let result = `Frequency Deviation: ${deltaF} kHz<br>`;
+            result += `Message Frequency: ${fm} kHz<br>`;
+            result += `Modulation Index β: ${beta.toFixed(2)}<br>`;
+            result += `Bandwidth (Carson's Rule): ${bandwidth.toFixed(1)} kHz<br>`;
+            
+            if (beta < 0.5) {
+                result += `<br><strong>Narrowband FM</strong>`;
+            } else {
+                result += `<br><strong>Wideband FM</strong>`;
+            }
+            
+            document.getElementById('fm-results').innerHTML = result;
+        }
+
+        function calculateSNR() {
+            const sigPower = parseFloat(document.getElementById('signal-power').value);
+            const noisePower = parseFloat(document.getElementById('noise-power').value);
+            
+            document.getElementById('sig-power-value').textContent = sigPower;
+            document.getElementById('noise-power-value').textContent = noisePower;
+            
+            const snrDb = sigPower - noisePower;
+            const snrLinear = Math.pow(10, snrDb / 10);
+            
+            let result = `Signal Power: ${sigPower} dBm<br>`;
+            result += `Noise Power: ${noisePower} dBm<br>`;
+            result += `SNR: ${snrDb.toFixed(1)} dB<br>`;
+            result += `SNR (linear): ${snrLinear.toFixed(2)}`;
+            
+            document.getElementById('snr-results').innerHTML = result;
+        }
+
+        function calculatePathLoss() {
+            const freq = parseFloat(document.getElementById('frequency').value);
+            const dist = parseFloat(document.getElementById('distance').value);
+            
+            document.getElementById('freq-value').textContent = freq;
+            document.getElementById('dist-value').textContent = dist;
+            
+            const pathLoss = 32.45 + 20 * Math.log10(freq) + 20 * Math.log10(dist);
+            const wavelength = 300 / freq; // in meters
+            
+            let result = `Frequency: ${freq} MHz<br>`;
+            result += `Distance: ${dist} km<br>`;
+            result += `Wavelength: ${wavelength.toFixed(3)} m<br>`;
+            result += `<strong>Free Space Path Loss: ${pathLoss.toFixed(2)} dB</strong>`;
+            
+            document.getElementById('pathloss-results').innerHTML = result;
+        }
+
+        function calculateShannon() {
+            const bw = parseFloat(document.getElementById('bw').value);
+            const snrDb = parseFloat(document.getElementById('snr').value);
+            
+            document.getElementById('bw-value').textContent = bw;
+            document.getElementById('snr-value').textContent = snrDb;
+            
+            const snrLinear = Math.pow(10, snrDb / 10);
+            const capacity = bw * Math.log2(1 + snrLinear);
+            const spectralEff = capacity / bw;
+            
+            let result = `Bandwidth: ${bw} MHz<br>`;
+            result += `SNR: ${snrDb} dB (${snrLinear.toFixed(2)} linear)<br>`;
+            result += `<strong>Channel Capacity: ${capacity.toFixed(2)} Mbps</strong><br>`;
+            result += `Spectral Efficiency: ${spectralEff.toFixed(2)} bits/s/Hz`;
+            
+            document.getElementById('shannon-results').innerHTML = result;
+        }
+    </script>
+</body>
+</html>
